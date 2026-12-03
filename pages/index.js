@@ -38,7 +38,7 @@ const PROJECT_PAGE_SIZE = 5;
 const ONLINE_EXPERIENCE = [
   {
     id: "white-sands-interactive",
-    title: "Co-Founder & Forward Deployed Engineer",
+    title: "Head of Business Development & Forward Deployed Engineer",
     company: "White Sands Interactive (YC-backed)",
     dates: "12/26 – Current",
     badges: [
@@ -49,11 +49,11 @@ const ONLINE_EXPERIENCE = [
       " Game Studios",
     ],
     bullets: [
-      "Co-Founder & Forward-Deployed Engineer: One of three engineer co-founders building a YC-backed, Austin-based platform that gives game NPCs and AI players perception, memory, and action; own the path from a studio's first conversation to an AI player running live in their game.",
+      "Business Development & Forward-Deployed Engineering: Own sales and forward-deployed engineering at an early-stage, YC-backed, Austin-based platform that gives game NPCs and AI players perception, memory, and action, taking each studio from its first conversation to an AI player running live in its game.",
       "Technical Sales & Discovery: Lead engineer-led sales calls, live demos, and technical discovery with indie through AAA studios, scoping integrations, matching plans to each game's needs, and moving deals to close by proving value in the room.",
       "On-the-Spot Engineering: Build proofs of concept during customer sessions, wiring a studio's existing character classes into the White Sands SDKs (Node, Python, C#, C++) so in-game methods become the legal moves an AI player can take each turn.",
       "Platform & Integration Engineering: Implement and debug integrations on the platform's WebSocket/MCP turn protocol (sessions, turn grants, retries, and reconnects), and help studios connect their own API keys or self-hosted OpenAI- and Anthropic-compatible model servers with fallback across 11 model vendors.",
-      "Customer Feedback Loop: Turn field findings into SDK fixes, documentation, and reference integrations, and set product direction with fellow co-founders for character memory, the control dashboard, and multi-model routing.",
+      "Customer Feedback Loop: Turn field findings into SDK fixes, documentation, and reference integrations, and shape product direction with the founders for character memory, the control dashboard, and multi-model routing.",
     ],
   },
   {
