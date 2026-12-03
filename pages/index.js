@@ -37,6 +37,26 @@ const PROJECT_PAGE_SIZE = 5;
 // Website-only experience: keep models/resumeData.js and public/Resume.pdf unchanged.
 const ONLINE_EXPERIENCE = [
   {
+    id: "white-sands-interactive",
+    title: "Founding Forward Deployed Engineer (FDE)",
+    company: "White Sands Interactive",
+    dates: "12/26 – Current",
+    badges: [
+      " Technical Sales",
+      " AI Agents & NPCs",
+      " SDKs & Integrations",
+      " LLM Orchestration",
+      " Game Studios",
+    ],
+    bullets: [
+      "Founding Forward-Deployed Engineer: Early engineer at an Austin-based platform that gives game NPCs and AI players perception, memory, and action, owning the path from a studio's first conversation to an AI player running live in their game.",
+      "Technical Sales & Discovery: Lead engineer-led sales calls, live demos, and technical discovery with indie through AAA studios, scoping integrations, matching plans to each game's needs, and moving deals to close by proving value in the room.",
+      "On-the-Spot Engineering: Build proofs of concept during customer sessions, wiring a studio's existing character classes into the White Sands SDKs (Node, Python, C#, C++) so in-game methods become the legal moves an AI player can take each turn.",
+      "Platform & Integration Engineering: Implement and debug integrations on the platform's WebSocket/MCP turn protocol (sessions, turn grants, retries, and reconnects), and help studios connect their own API keys or self-hosted OpenAI- and Anthropic-compatible model servers with fallback across 11 model vendors.",
+      "Customer Feedback Loop: Turn field findings into SDK fixes, documentation, and reference integrations, and partner with the founders on product direction for character memory, the control dashboard, and multi-model routing.",
+    ],
+  },
+  {
     id: "forward-deployment-engineer",
     title: "Forward Deployed Engineer (FDE)",
     company: "Confidential Employer",
