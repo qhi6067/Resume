@@ -130,14 +130,15 @@ export const PROJECTS = [
     name: "JARVIS Personal AI Command Center",
     portfolioRank: 0,
     desc:
-      "Personal AI command center live at jarvisjp.dev. After Google sign-in, a phone-first React app chats across Gmail, Calendar and tasks and helps with code. Inbox checks run without a model, mail and calendar asks go to a tool-calling agent on a metered API key, and other questions try the owner's Claude Code plan first. Before JARVIS sends, archives or trashes mail or writes to Calendar, the owner must confirm a sealed, single-use approval. A dev terminal runs in sandboxed containers on a separate worker, and a public guest demo replays recorded answers with no AI calls.",
-    tags: ["React", "TypeScript", "Fastify", "PostgreSQL", "Anthropic API", "OpenAI API", "Google APIs", "Docker", "AWS"],
+      "Personal AI command center live at jarvisjp.dev, running as seven containers on AWS EC2 with a separate sandbox worker. After Google sign-in, a phone-first React app brings Gmail from several Google accounts, Google Calendar, read-only Outlook, Slack, Linear and Plaid into one Home with tasks, an approvals inbox, travel, people and memory. Chat tries the owner's Claude Code plan before capped Anthropic and OpenAI keys, and nothing sends, archives or trashes mail or writes to Calendar until the owner confirms a sealed, single-use approval. An isolated container trades an Alpaca paper account (no real money), dev terminals and Claude Code run in sandboxed containers on the worker, and a public guest demo replays recorded answers with no AI calls.",
+    tags: ["React", "TypeScript", "Fastify", "PostgreSQL", "Anthropic API", "OpenAI API", "Google APIs", "Microsoft Graph", "Plaid", "Docker", "AWS"],
     pdfTags: ["TypeScript", "React", "Fastify", "PostgreSQL", "AWS"],
     link: "https://jarvisjp.dev",
     linkLabel: "Open JARVIS ↗",
     bullets: [
-      "Built a Google-authenticated React and Fastify command center at jarvisjp.dev whose chat routes each ask to a no-model inbox check, a Gmail/Calendar tool agent, or an orchestrator that tries the Claude Code plan before metered, capped API keys.",
-      "Gated chat-initiated mail sends, archives, and Calendar writes behind sealed, expiring single-use approvals, relayed a dev terminal to sandboxed worker containers, and ran the stack as hardened Docker Compose on AWS EC2 with tmpfs secrets, nightly S3 backups, and restore-proven cutovers.",
+      "Built a Google-authenticated React and Fastify command center at jarvisjp.dev that unifies Gmail across several accounts, Google Calendar, read-only Outlook, Slack, Linear and production Plaid, and routes chat through an optional TypeSafe classifier to an approval-gated Gmail/Calendar tool agent or an orchestrator that tries the Claude Code plan before metered, capped API keys.",
+      "Gated mail sends, archives, trash and Calendar writes behind sealed, expiring single-use approvals; isolated equities-only Alpaca paper trading in its own locked-down container with a kill switch engaged at startup; and built a queued coding pipeline that runs in sandboxed worker containers and pushes only agent branches.",
+      "Shipped 65+ production releases as hardened Docker Compose on AWS EC2 with tmpfs secrets and flags pinned per release, each gated by independent review, a local check of about 4,900 tests, a restore-proven backup and a cutover that rolls back on a failed start.",
     ],
   },
   {

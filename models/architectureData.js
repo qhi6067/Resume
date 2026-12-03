@@ -13,7 +13,7 @@
 export const ARCHITECTURE = {
   "JARVIS Personal AI Command Center": {
     summary:
-      "Caddy on AWS EC2 serves a public guest demo and gates the owner's React app on a Google session. The Fastify API answers chat with a no-model mail check, an approval-gated Gmail and Calendar tool agent, or an orchestrator that tries the Claude Code plan before metered API keys; Postgres keeps sealed keys and approvals, and dev terminals run on a sandboxed worker.",
+      "Seven containers on one AWS EC2 host: Caddy serves a public guest demo and gates the owner's React app on a Google session. The Fastify API routes chat, after an optional TypeSafe classifier, to an approval-gated Gmail and Calendar tool agent or an orchestrator that tries the Claude Code plan before capped API keys; it syncs Gmail, Outlook, Slack, Linear and Plaid read-only and drives an isolated Alpaca paper trader. Dev terminals and queued coding jobs run in sandbox containers on a separate worker, and Postgres backs up nightly to S3.",
     diagram: `
 flowchart TD
   subgraph WEB["Browser"]
@@ -26,48 +26,59 @@ flowchart TD
     subgraph API["Fastify API"]
       AUTH["Owner auth"]
       CHAT["Chat router"]
-      RELAY["Dev terminal relay"]
-      DAILY["Daily mail pipeline"]
       AGENT["Tool agent"]
       ORCH["Route orchestrator"]
       APPROVE["Sealed approvals"]
+      SYNC["Sync &amp; automations"]
+      CODEQ["Coding queue"]
+      RELAY["Dev terminal relay"]
     end
     RUNNER["Claude Code runner"]
+    TRADER["Paper trader"]
     DB[("Postgres 17")]
   end
-  DEV["Worker dev agent"]
-  BOX["Sandbox containers"]
+  subgraph WORKER["Worker host"]
+    DEV["Dev agent"]
+    SUP["Job supervisor"]
+    BOX["Sandbox containers"]
+  end
   GID["Google sign-in"]
   GAPI["Gmail &amp; Calendar"]
+  READ["Outlook, Slack, Linear &amp; Plaid"]
+  JEV["TypeSafe classifier"]
   LLM["Anthropic &amp; OpenAI"]
-  PKG["GitHub, registries &amp; model APIs"]
+  ALP["Alpaca paper"]
+  GH["GitHub App"]
   BK[("S3 backup bucket")]
   APP -->|"HTTPS"| EDGE
   GUEST -->|"static files"| EDGE
   SM -->|"tmpfs secrets"| HOST
   EDGE -->|"session check"| AUTH
-  EDGE -->|"/v1 chat"| CHAT
-  EDGE <-->|"SSE + input"| RELAY
   GID <-->|"OIDC"| AUTH
-  AUTH <-->|"sessions"| DB
-  CHAT -->|"check email"| DAILY
+  EDGE -->|"/v1"| CHAT
+  CHAT -->|"route hint"| JEV
   CHAT -->|"mail &amp; calendar"| AGENT
-  CHAT -->|"other asks + mail snippets"| ORCH
-  DAILY <-->|"Primary inbox"| GAPI
-  DAILY <-->|"tasks"| DB
-  AGENT <-->|"reads, drafts, labels"| GAPI
+  CHAT -->|"other asks"| ORCH
+  AGENT <-->|"reads, drafts"| GAPI
   AGENT <-->|"tool calls"| LLM
   AGENT -->|"writes"| APPROVE
   EDGE -->|"owner confirms"| APPROVE
-  APPROVE <-->|"sealed rows"| DB
-  APPROVE <-->|"once confirmed"| GAPI
+  APPROVE -->|"once confirmed"| GAPI
   ORCH <-->|"plan first"| RUNNER
   RUNNER <-->|"Claude plan"| LLM
-  ORCH <-->|"metered keys"| LLM
-  ORCH <-->|"keys &amp; spend"| DB
+  ORCH <-->|"capped keys"| LLM
+  SYNC <-->|"hourly sync"| GAPI
+  SYNC <-->|"read-only"| READ
+  API <-->|"owner rows"| DB
+  API <-->|"unix socket"| TRADER
+  TRADER <-->|"egress proxy"| ALP
+  EDGE <-->|"SSE + input"| RELAY
   DEV <-->|"signed HTTPS poll"| RELAY
   DEV -->|"one per session"| BOX
-  BOX <-->|"allowlist proxy"| PKG
+  SUP <-->|"claim jobs"| CODEQ
+  SUP -->|"one per job"| BOX
+  CODEQ <-->|"one-repo tokens"| GH
+  BOX <-->|"clone, agent branch"| GH
   DB -->|"nightly pg_dump"| BK
 `,
   },
