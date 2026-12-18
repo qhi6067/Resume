@@ -34,54 +34,6 @@ const SECTION_IDS = ["hero", "experience", "projects", "education", "skills", "t
 // Projects arrive a batch at a time rather than all at once.
 const PROJECT_PAGE_SIZE = 5;
 
-// Website-only experience: keep models/resumeData.js and public/Resume.pdf unchanged.
-const ONLINE_EXPERIENCE = [
-  {
-    id: "white-sands-interactive",
-    title: "Head of Business Development & Forward Deployed Engineer",
-    company: "White Sands Interactive (YC-backed)",
-    dates: "12/26 – Current",
-    badges: [
-      " Technical Sales",
-      " AI Agents & NPCs",
-      " SDKs & Integrations",
-      " LLM Orchestration",
-      " Game Studios",
-    ],
-    bullets: [
-      "Business Development & Forward-Deployed Engineering: Own sales and forward-deployed engineering at an early-stage, YC-backed, Austin-based platform that gives game NPCs and AI players perception, memory, and action, taking each studio from its first conversation to an AI player running live in its game.",
-      "Technical Sales & Discovery: Lead engineer-led sales calls, live demos, and technical discovery with indie through AAA studios, scoping integrations, matching plans to each game's needs, and moving deals to close by proving value in the room.",
-      "On-the-Spot Engineering: Build proofs of concept during customer sessions, wiring a studio's existing character classes into the White Sands SDKs (Node, Python, C#, C++) so in-game methods become the legal moves an AI player can take each turn.",
-      "Platform & Integration Engineering: Implement and debug integrations on the platform's WebSocket/MCP turn protocol (sessions, turn grants, retries, and reconnects), and help studios connect their own API keys or self-hosted OpenAI- and Anthropic-compatible model servers with fallback across 11 model vendors.",
-      "Customer Feedback Loop: Turn field findings into SDK fixes, documentation, and reference integrations, and shape product direction with the founders for character memory, the control dashboard, and multi-model routing.",
-    ],
-  },
-  {
-    id: "forward-deployment-engineer",
-    title: "Forward Deployed Engineer (FDE)",
-    company: "Confidential Employer",
-    dates: "11/26 – Current",
-    badges: [
-      " Software Engineering",
-      " Systems Architecture",
-      " Client Deployments",
-      " APIs & Integrations",
-      " Automation",
-    ],
-    bullets: [
-      "End-to-End Engineering Ownership: Drive complex, client-facing technical deployments spanning solution architecture, custom software development, systems integration, and production readiness.",
-      "Software Engineering & Automation: Architect and develop scalable applications, APIs, automation frameworks, and custom integrations to solve complex operational challenges.",
-      "Forward-Deployed Problem Solving: Operate at the intersection of software engineering, systems architecture, and field execution, transforming ambiguous business requirements into production-grade technical solutions.",
-      "Mission-Critical Systems Delivery: Engineer reliable, high-performance solutions across distributed environments, addressing infrastructure complexity, system interoperability, and production optimization.",
-    ],
-  },
-  ...ExperienceData.map((role) =>
-    role.id === "securitas"
-      ? { ...role, dates: "Oct. 2024 - Oct. 2026" }
-      : role
-  ),
-];
-
 // Projects joined with their architecture diagrams (kept in a separate model so
 // resume/PDF generation stays driven purely by resumeData).
 const PROJECTS_WITH_ARCHITECTURE = ProjectData.map((project) => {
@@ -310,7 +262,7 @@ export default function Page() {
             <SectionTitle num={1} pill="← → keys or swipe">
               Professional Experience
             </SectionTitle>
-            <ExperienceSlots items={ONLINE_EXPERIENCE} />
+            <ExperienceSlots items={ExperienceData} />
           </section>
 
           {/* ══════════════════════════════════════
