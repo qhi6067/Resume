@@ -71,7 +71,7 @@ function genExperience() {
       {${esc(job.company)}}{${esc(job.dates)}}
       {${esc(job.title)}}{}
       \\resumeItemListStart
-${job.bullets.map(b => `        \\resumeItem{${esc(b)}}`).join('\n')}
+${(job.pdfBullets || job.bullets).map(b => `        \\resumeItem{${esc(b)}}`).join('\n')}
       \\resumeItemListEnd
 `).join('');
 

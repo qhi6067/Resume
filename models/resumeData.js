@@ -29,10 +29,60 @@ export const SUMMARY =
 // ------------------------------------------------------------
 export const EXPERIENCE = [
   {
+    id: "white-sands-interactive",
+    title: "Head of Business Development & Forward Deployed Engineer",
+    company: "White Sands Interactive (YC-backed)",
+    dates: "Dec. 2026 - Present",
+    badges: [
+      " Technical Sales",
+      " AI Agents & NPCs",
+      " SDKs & Integrations",
+      " LLM Orchestration",
+      " Game Studios",
+    ],
+    bullets: [
+      "Business Development & Forward-Deployed Engineering: Own sales and forward-deployed engineering at an early-stage, YC-backed, Austin-based platform that gives game NPCs and AI players perception, memory, and action, taking each studio from its first conversation to an AI player running live in its game.",
+      "Technical Sales & Discovery: Lead engineer-led sales calls, live demos, and technical discovery with indie through AAA studios, scoping integrations, matching plans to each game's needs, and moving deals to close by proving value in the room.",
+      "On-the-Spot Engineering: Build proofs of concept during customer sessions, wiring a studio's existing character classes into the White Sands SDKs (Node, Python, C#, C++) so in-game methods become the legal moves an AI player can take each turn.",
+      "Platform & Integration Engineering: Implement and debug integrations on the platform's WebSocket/MCP turn protocol (sessions, turn grants, retries, and reconnects), and help studios connect their own API keys or self-hosted OpenAI- and Anthropic-compatible model servers with fallback across 11 model vendors.",
+      "Customer Feedback Loop: Turn field findings into SDK fixes, documentation, and reference integrations, and shape product direction with the founders for character memory, the control dashboard, and multi-model routing.",
+    ],
+    // Shorter bullets for the PDF (falls back to bullets when absent)
+    pdfBullets: [
+      "Own sales and forward-deployed engineering at a YC-backed platform that gives game NPCs and AI players perception, memory, and action, taking studios from first call to an AI player live in their game.",
+      "Lead engineer-led sales calls, demos, and technical discovery with indie through AAA studios, building proofs of concept on the spot with the White Sands SDKs (Node, Python, C#, C++).",
+      "Debug integrations on the WebSocket/MCP turn protocol, connect studio-hosted OpenAI- and Anthropic-compatible models, and turn field findings into SDK fixes, docs, and product direction.",
+    ],
+  },
+  {
+    id: "forward-deployment-engineer",
+    title: "Forward Deployed Engineer (FDE)",
+    company: "Confidential Employer",
+    dates: "Nov. 2026 - Present",
+    badges: [
+      " Software Engineering",
+      " Systems Architecture",
+      " Client Deployments",
+      " APIs & Integrations",
+      " Automation",
+    ],
+    bullets: [
+      "End-to-End Engineering Ownership: Drive complex, client-facing technical deployments spanning solution architecture, custom software development, systems integration, and production readiness.",
+      "Software Engineering & Automation: Architect and develop scalable applications, APIs, automation frameworks, and custom integrations to solve complex operational challenges.",
+      "Forward-Deployed Problem Solving: Operate at the intersection of software engineering, systems architecture, and field execution, transforming ambiguous business requirements into production-grade technical solutions.",
+      "Mission-Critical Systems Delivery: Engineer reliable, high-performance solutions across distributed environments, addressing infrastructure complexity, system interoperability, and production optimization.",
+    ],
+    pdfBullets: [
+      "Drive client-facing technical deployments end to end, from solution architecture and custom software through systems integration and production readiness.",
+      "Build applications, APIs, automation, and integrations that turn ambiguous business requirements into reliable production systems across distributed environments.",
+    ],
+  },
+
+  {
     id: "securitas",
     title: "Solutions Engineer / Technical Project Manager / Software Developer",
     company: "Securitas Healthcare",
-    dates: "Oct. 2024 - Present",
+    dates: "Oct. 2024 - Oct. 2026",
 
     // Badges displayed visually on each experience card
     badges: [
@@ -53,6 +103,14 @@ export const EXPERIENCE = [
       "Direct multi-site project execution across budgets, vendors, resource plans, milestones, risks, and escalations, coordinating engineering, product, sales, clinical, and customer teams around deployment readiness.",
       "Diagnose complex production issues across wireless networks, Windows and Linux servers, SQL Server, Tomcat, ActiveMQ, authentication, certificates, and HA infrastructure; convert field evidence into repeatable diagnostic and remediation playbooks.",
       "Build privacy-conscious engineering tools - including HAR/PCAP diagnostics, guarded configuration agents, architecture generators, and citation-grounded knowledge assistants - to standardize planning, troubleshooting, configuration, and knowledge transfer."
+    ],
+
+    // Condensed, past-tense bullets for the PDF
+    pdfBullets: [
+      "Led end-to-end architecture and delivery for hospital RTLS, Hugs & Kisses infant protection, and environmental monitoring systems, translating clinical workflows into Cisco wireless, RF, server, database, and HA designs.",
+      "Served as primary technical partner to hospital IT, clinical leaders, executives, and sales from discovery through go-live, and owned LATAM delivery as the sole bilingual solutions engineer (Puerto Rico, Costa Rica, Mexico).",
+      "Directed multi-site execution across budgets, vendors, milestones, and escalations; diagnosed production issues across wireless, Windows/Linux servers, SQL Server, Tomcat, ActiveMQ, certificates, and HA infrastructure.",
+      "Built privacy-conscious engineering tools (HAR/PCAP diagnostics, guarded configuration agents, architecture generators, citation-grounded knowledge assistants) to standardize troubleshooting and knowledge transfer.",
     ],
 
   },
