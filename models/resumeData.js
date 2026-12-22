@@ -192,6 +192,8 @@ export const PROJECTS = [
       "Browser boss-fight showcase for WSI-1, the White Sands Interactive decision model. WSI-1 can play the boss, the hero, or both sides, and a live decision graph shows what it saw and what it chose. The game talks to the model through the White Sands Node SDK: it sends a short view of the fight, asks its questions as one tool call, and gets back an opening attack, its timing, and what should follow. WSI-1 chooses the tactics; the game's own code times and carries out every blow. A deterministic TypeScript engine runs three bosses at 120 steps a second, so recorded fights replay exactly. Without a key, the page plays recorded WSI-1 choices and says so.",
     tags: ["TypeScript", "Next.js", "React", "Three.js", "WSI-1", "White Sands SDK", "Function Calling", "Web Audio"],
     pdfTags: ["TypeScript", "Next.js", "Three.js", "Function Calling"],
+    link: "https://www.whitesandsint.com/",
+    linkLabel: "Visit White Sands ↗",
     bullets: [
       "Built a Next.js and Three.js boss fight in which WSI-1 plays the boss, the hero, or both through the White Sands Node SDK, with a live graph of each decision.",
       "Designed one tool call that returns a whole attack string per reply, so combos run at frame speed between model answers, on a deterministic 120-step engine that replays recorded fights exactly.",
