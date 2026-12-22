@@ -134,6 +134,7 @@ export const EXPERIENCE = [
   {
     id: "vclean",
     title: "Account Manager",
+    pdfHide: true, // website only
     company: "V-Clean",
     dates: "2022 - 2023",
 
@@ -149,6 +150,7 @@ export const EXPERIENCE = [
   {
     id: "boots",
     title: "Procurement Manager",
+    pdfHide: true, // website only
     company: "Jocelynne's Boots (Remote)",
     dates: "2019 - 2022",
 
@@ -164,6 +166,7 @@ export const EXPERIENCE = [
   {
     id: "pharmtech",
     title: "Pharmacy Technician",
+    pdfHide: true, // website only
     company: "UMC Lubbock, Las Palmas Medical Center",
     dates: "2019 - Present",
 
@@ -207,6 +210,7 @@ export const PROJECTS = [
   {
     name: "JARVIS Personal AI Command Center",
     portfolioRank: 1,
+    featured: true,
     desc:
       "Personal AI command center live at jarvisjp.dev, running as seven containers on AWS EC2 with a separate sandbox worker. After Google sign-in, a phone-first React app brings Gmail from several Google accounts, Google Calendar, read-only Outlook, Slack, Linear and Plaid into one Home with tasks, an approvals inbox, travel, people and memory. Chat tries the owner's Claude Code plan before capped Anthropic and OpenAI keys, and nothing sends, archives or trashes mail or writes to Calendar until the owner confirms a sealed, single-use approval. An isolated container trades an Alpaca paper account (no real money), dev terminals and Claude Code run in sandboxed containers on the worker, and a public guest demo replays recorded answers with no AI calls.",
     tags: ["React", "TypeScript", "Fastify", "PostgreSQL", "Anthropic API", "OpenAI API", "Google APIs", "Microsoft Graph", "Plaid", "Docker", "AWS"],
@@ -218,10 +222,17 @@ export const PROJECTS = [
       "Gated mail sends, archives, trash and Calendar writes behind sealed, expiring single-use approvals; isolated equities-only Alpaca paper trading in its own locked-down container with a kill switch engaged at startup; and built a queued coding pipeline that runs in sandboxed worker containers and pushes only agent branches.",
       "Shipped 65+ production releases as hardened Docker Compose on AWS EC2 with tmpfs secrets and flags pinned per release, each gated by independent review, a local check of about 4,900 tests, a restore-proven backup and a cutover that rolls back on a failed start.",
     ],
+    // Shorter bullets so the PDF stays at two pages
+    pdfBullets: [
+      "Built and run a personal AI command center, live at jarvisjp.dev, that unifies Gmail, Google Calendar, read-only Outlook, Slack, Linear, and Plaid, and routes chat between a tool agent and a multi-provider orchestrator.",
+      "Gated every mail send and Calendar write behind sealed, single-use approvals, and isolated paper trading and AI coding jobs in locked-down containers.",
+      "Shipped 65+ production releases on AWS EC2, each gated by about 4,900 tests, a restore-proven backup, and automatic rollback on a failed start.",
+    ],
   },
   {
     name: "Aside macOS AI Assistant",
     portfolioRank: 2,
+    featured: true,
     desc:
       "macOS desktop assistant that answers from a screenshot, live call audio, the selected project folder, and attached documentation pages. The panel floats click-through over other apps until a shortcut makes it interactive, and each question routes to the Anthropic or OpenAI streaming APIs or to a signed-in Codex or Claude Code CLI. Project access stays read-only, and answers cite the files and lines they drew from.",
     tags: ["Electron", "Node.js", "Swift", "Core Audio", "Anthropic API", "OpenAI API", "WebSockets", "macOS"],
@@ -230,11 +241,15 @@ export const PROJECTS = [
       "Built a macOS Electron assistant whose click-through overlay sits over other apps until a shortcut makes it interactive, routing screenshot, voice, and typed questions to the Anthropic and OpenAI APIs or a signed-in CLI.",
       "Grounded every backend in read-only project context through a watched 1,500-file source index that cuts JS and TS excerpts on syntax boundaries, and streamed call audio from a Swift Core Audio helper into transcription.",
     ],
+    // Shorter bullets so the PDF stays at two pages
+    pdfBullets: [
+      "Built a macOS overlay assistant that answers from screenshots, live call audio, and read-only project source, routing each question to the Anthropic or OpenAI APIs or a signed-in Codex or Claude Code CLI.",
+      "Streamed call audio from a Swift Core Audio helper into transcription, and grounded answers in a watched 1,500-file source index.",
+    ],
   },
   {
     name: "InterviewOS Integration Training Hub",
     portfolioRank: 3,
-    featured: true,
     desc:
       "A tabbed interview-practice workspace that connects three focused labs: Flightlab for drone integrations and C2, RESTcraft for HTTP/API fluency, and SystemForge for system-design interviews. Includes guided missions, simulated failures, browser-saved progress, and a local launcher for running the full practice environment together.",
     tags: ["Next.js", "JavaScript", "REST APIs", "WebSockets", "C2", "System Design", "Vercel"],
@@ -245,15 +260,10 @@ export const PROJECTS = [
       "Built a single tabbed workspace that embeds three interactive training applications while preserving each lab's local browser state and hands-on exercises.",
       "Added beginner-friendly missions covering WebSockets, REST/SOAP decisions, authentication, retries, C2 data flow, capacity estimates, reliability tradeoffs, and interview rehearsal.",
     ],
-    // Shorter bullets so the PDF stays at two pages
-    pdfBullets: [
-      "Built a tabbed workspace that embeds three interactive training labs, with guided missions on WebSockets, REST/SOAP, authentication, retries, C2 data flow, and reliability tradeoffs.",
-    ],
   },
   {
     name: "Gateway Architectural Designer",
     portfolioRank: 10,
-    featured: true,
     desc:
       "Local-first engineering application for planning Securitas Healthcare gateway placement across multi-floor hospitals. Imports PDF and image floor plans, aligns and calibrates them to real-world scale, projects gateway stacks between floors, simulates estimated coverage, supports interactive 2D and 3D review, and exports portable project files and multi-page engineering PDFs. Packaged as a self-contained Windows application with no cloud dependency.",
     tags: ["React", "TypeScript", "Three.js", "Konva", "PDF.js", "IndexedDB", "Vitest"],
@@ -261,10 +271,6 @@ export const PROJECTS = [
     bullets: [
       "Built a local-first React/TypeScript tool for importing, aligning, and calibrating multi-floor hospital plans, then placing vertically projected gateway stacks with per-floor adjustments and estimated coverage overlays.",
       "Added interactive 2D/3D review, IndexedDB autosave, portable project archives, high-resolution engineering PDF export, automated tests, and self-contained Windows distribution.",
-    ],
-    // Shorter bullets so the PDF stays at two pages
-    pdfBullets: [
-      "Built a local-first tool for calibrating multi-floor hospital plans and placing gateway stacks with estimated coverage, 2D/3D review, engineering PDF export, and self-contained Windows distribution.",
     ],
   },
   {

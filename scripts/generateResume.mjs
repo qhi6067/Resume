@@ -66,7 +66,8 @@ function genSummary() {
 }
 
 function genExperience() {
-  const jobs = EXPERIENCE.map(job => `
+  // pdfHide jobs appear on the website only
+  const jobs = EXPERIENCE.filter(job => !job.pdfHide).map(job => `
     \\resumeSubheading
       {${esc(job.company)}}{${esc(job.dates)}}
       {${esc(job.title)}}{}
