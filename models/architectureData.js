@@ -11,6 +11,43 @@
 // ------------------------------------------------------------
 
 export const ARCHITECTURE = {
+  "Knellward, a Boss Fight Played by WSI-1": {
+    summary:
+      "A Next.js page runs a deterministic TypeScript fight engine and draws it with Three.js. When a side needs tactics, the page sends the facts of the fight to a server route that holds the key, which asks WSI-1 through the White Sands SDK. One tool call comes back with the choices, and the engine times and carries them out. Without a key, recorded choices take its place.",
+    diagram: `
+flowchart TD
+  PLAYER["Player input"]
+  subgraph WEB["Browser"]
+    ENGINE["Fight engine"]
+    MIND["Decision client"]
+    VIEW["Three.js scene"]
+    SOUND["Web Audio"]
+    GRAPH["Decision graph"]
+    REC["Recorded choices"]
+  end
+  subgraph SRV["Next.js server"]
+    DOOR["API route &amp; limits"]
+    CHECK["Fact checks"]
+    SDK["White Sands Node SDK"]
+  end
+  PLAT["White Sands platform"]
+  WSI["WSI-1"]
+  PLAYER -->|"keys, pad, touch"| ENGINE
+  ENGINE -->|"fight facts"| MIND
+  MIND -->|"HTTP"| DOOR
+  DOOR --> CHECK
+  CHECK --> SDK
+  SDK <-->|"turn protocol"| PLAT
+  PLAT <-->|"view + tool call"| WSI
+  DOOR -->|"tactics"| MIND
+  REC -->|"when no key"| MIND
+  MIND -->|"attack string"| ENGINE
+  MIND -->|"what it chose"| GRAPH
+  ENGINE -->|"120 steps/s"| VIEW
+  ENGINE -->|"events"| SOUND
+`,
+  },
+
   "JARVIS Personal AI Command Center": {
     summary:
       "Seven containers on one AWS EC2 host: Caddy serves a public guest demo and gates the owner's React app on a Google session. The Fastify API routes chat, after an optional TypeSafe classifier, to an approval-gated Gmail and Calendar tool agent or an orchestrator that tries the Claude Code plan before capped API keys; it syncs Gmail, Outlook, Slack, Linear and Plaid read-only and drives an isolated Alpaca paper trader. Dev terminals and queued coding jobs run in sandbox containers on a separate worker, and Postgres backs up nightly to S3.",
