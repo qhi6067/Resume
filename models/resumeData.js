@@ -187,6 +187,7 @@ export const PROJECTS = [
   {
     name: "Knellward, a Boss Fight Played by WSI-1",
     portfolioRank: 0,
+    featured: true,
     desc:
       "Browser boss-fight showcase for WSI-1, the White Sands Interactive decision model. WSI-1 can play the boss, the hero, or both sides, and a live decision graph shows what it saw and what it chose. The game talks to the model through the White Sands Node SDK: it sends a short view of the fight, asks its questions as one tool call, and gets back an opening attack, its timing, and what should follow. WSI-1 chooses the tactics; the game's own code times and carries out every blow. A deterministic TypeScript engine runs three bosses at 120 steps a second, so recorded fights replay exactly. Without a key, the page plays recorded WSI-1 choices and says so.",
     tags: ["TypeScript", "Next.js", "React", "Three.js", "WSI-1", "White Sands SDK", "Function Calling", "Web Audio"],
@@ -194,6 +195,11 @@ export const PROJECTS = [
     bullets: [
       "Built a Next.js and Three.js boss fight in which WSI-1 plays the boss, the hero, or both through the White Sands Node SDK, with a live graph of each decision.",
       "Designed one tool call that returns a whole attack string per reply, so combos run at frame speed between model answers, on a deterministic 120-step engine that replays recorded fights exactly.",
+    ],
+    // Shorter bullets so the PDF stays at two pages
+    pdfBullets: [
+      "Built a Next.js and Three.js boss fight in which WSI-1 plays the boss, the hero, or both through the White Sands Node SDK, with a live graph of each decision.",
+      "Designed one tool call that returns a whole attack string per reply, on a deterministic 120-step-a-second engine that replays recorded fights exactly.",
     ],
   },
   {
@@ -237,6 +243,10 @@ export const PROJECTS = [
       "Built a single tabbed workspace that embeds three interactive training applications while preserving each lab's local browser state and hands-on exercises.",
       "Added beginner-friendly missions covering WebSockets, REST/SOAP decisions, authentication, retries, C2 data flow, capacity estimates, reliability tradeoffs, and interview rehearsal.",
     ],
+    // Shorter bullets so the PDF stays at two pages
+    pdfBullets: [
+      "Built a tabbed workspace that embeds three interactive training labs, with guided missions on WebSockets, REST/SOAP, authentication, retries, C2 data flow, and reliability tradeoffs.",
+    ],
   },
   {
     name: "Gateway Architectural Designer",
@@ -250,6 +260,10 @@ export const PROJECTS = [
       "Built a local-first React/TypeScript tool for importing, aligning, and calibrating multi-floor hospital plans, then placing vertically projected gateway stacks with per-floor adjustments and estimated coverage overlays.",
       "Added interactive 2D/3D review, IndexedDB autosave, portable project archives, high-resolution engineering PDF export, automated tests, and self-contained Windows distribution.",
     ],
+    // Shorter bullets so the PDF stays at two pages
+    pdfBullets: [
+      "Built a local-first tool for calibrating multi-floor hospital plans and placing gateway stacks with estimated coverage, 2D/3D review, engineering PDF export, and self-contained Windows distribution.",
+    ],
   },
   {
     name: "MobileView HAR & Network Analyzer",
@@ -261,6 +275,11 @@ export const PROJECTS = [
     pdfTags: ["TypeScript", "RAG", "Express", "PCAP", "Docker"],
     bullets: [
       "Built a local React/TypeScript and Express platform that correlates HAR traffic, MobileView logs, configuration evidence, PCAP/PCAPNG captures, and RAG-retrieved product knowledge to isolate application and network delays.",
+      "Combined deterministic diagnostics with citation-grounded AI narratives, sensitivity screening, interactive network maps, multi-format reports, and Docker or standalone Windows distribution.",
+    ],
+    // Shorter bullets so the PDF stays at two pages
+    pdfBullets: [
+      "Built a local platform that correlates HAR traffic, MobileView logs, configuration evidence, packet captures, and RAG-retrieved product knowledge to isolate application and network delays.",
       "Combined deterministic diagnostics with citation-grounded AI narratives, sensitivity screening, interactive network maps, multi-format reports, and Docker or standalone Windows distribution.",
     ],
   },

@@ -17,7 +17,7 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\input{glyphtounicode}
+\ifdefined\pdfglyphtounicode\input{glyphtounicode}\fi
 
 
 \pagestyle{fancy}
@@ -45,7 +45,7 @@
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
 % Ensure that generated PDF is machine readable/ATS parsable
-\pdfgentounicode=1
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
 
 %-------------------------
 % Custom commands
@@ -183,16 +183,22 @@
     \resumeSubHeadingListStart
 
       \resumeProjectHeading
+          {\textbf{Knellward, a Boss Fight Played by WSI-1} $|$ \emph{TypeScript, Next.js, Three.js, Function Calling}}{}
+          \resumeItemListStart
+            \resumeItem{Built a Next.js and Three.js boss fight in which WSI-1 plays the boss, the hero, or both through the White Sands Node SDK, with a live graph of each decision.}
+            \resumeItem{Designed one tool call that returns a whole attack string per reply, on a deterministic 120-step-a-second engine that replays recorded fights exactly.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
           {\textbf{InterviewOS Integration Training Hub} $|$ \emph{JavaScript, REST APIs, WebSockets, System Design}}{}
           \resumeItemListStart
-            \resumeItem{Built a single tabbed workspace that embeds three interactive training applications while preserving each lab's local browser state and hands-on exercises.}
-            \resumeItem{Added beginner-friendly missions covering WebSockets, REST/SOAP decisions, authentication, retries, C2 data flow, capacity estimates, reliability tradeoffs, and interview rehearsal.}
+            \resumeItem{Built a tabbed workspace that embeds three interactive training labs, with guided missions on WebSockets, REST/SOAP, authentication, retries, C2 data flow, and reliability tradeoffs.}
           \resumeItemListEnd
 
       \resumeProjectHeading
           {\textbf{MobileView HAR \& Network Analyzer} $|$ \emph{TypeScript, RAG, Express, PCAP, Docker}}{}
           \resumeItemListStart
-            \resumeItem{Built a local React/TypeScript and Express platform that correlates HAR traffic, MobileView logs, configuration evidence, PCAP/PCAPNG captures, and RAG-retrieved product knowledge to isolate application and network delays.}
+            \resumeItem{Built a local platform that correlates HAR traffic, MobileView logs, configuration evidence, packet captures, and RAG-retrieved product knowledge to isolate application and network delays.}
             \resumeItem{Combined deterministic diagnostics with citation-grounded AI narratives, sensitivity screening, interactive network maps, multi-format reports, and Docker or standalone Windows distribution.}
           \resumeItemListEnd
 
@@ -213,8 +219,7 @@
       \resumeProjectHeading
           {\textbf{Gateway Architectural Designer} $|$ \emph{React, TypeScript, Three.js, Konva, PDF.js}}{}
           \resumeItemListStart
-            \resumeItem{Built a local-first React/TypeScript tool for importing, aligning, and calibrating multi-floor hospital plans, then placing vertically projected gateway stacks with per-floor adjustments and estimated coverage overlays.}
-            \resumeItem{Added interactive 2D/3D review, IndexedDB autosave, portable project archives, high-resolution engineering PDF export, automated tests, and self-contained Windows distribution.}
+            \resumeItem{Built a local-first tool for calibrating multi-floor hospital plans and placing gateway stacks with estimated coverage, 2D/3D review, engineering PDF export, and self-contained Windows distribution.}
           \resumeItemListEnd
 
     \resumeSubHeadingListEnd

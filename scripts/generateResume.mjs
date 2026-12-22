@@ -94,9 +94,10 @@ function genProjects() {
       ? `\\textbf{${esc(p.name)}} $|$ \\emph{${tags}}`
       : `\\textbf{${esc(p.name)}}`;
 
-    // Use bullets[] when present, fall back to desc
-    const bulletLines = (p.bullets && p.bullets.length > 0)
-      ? p.bullets
+    // Prefer pdfBullets[] (shorter, PDF only), then bullets[], then desc
+    const bullets = p.pdfBullets || p.bullets;
+    const bulletLines = (bullets && bullets.length > 0)
+      ? bullets
       : [p.desc];
 
     return `
@@ -211,7 +212,7 @@ function buildDocument() {
 \\usepackage{fancyhdr}
 \\usepackage[english]{babel}
 \\usepackage{tabularx}
-\\input{glyphtounicode}
+\\ifdefined\\pdfglyphtounicode\\input{glyphtounicode}\\fi
 
 
 \\pagestyle{fancy}
@@ -239,7 +240,7 @@ function buildDocument() {
 }{}{0em}{}[\\color{black}\\titlerule \\vspace{-5pt}]
 
 % Ensure that generated PDF is machine readable/ATS parsable
-\\pdfgentounicode=1
+\\ifdefined\\pdfgentounicode\\pdfgentounicode=1\\fi
 
 %-------------------------
 % Custom commands
@@ -326,24 +327,38 @@ try {
   } catch { /* not installed */ }
 }
 
+// Fall back to Tectonic (brew install tectonic), which runs its own passes.
+let hasTectonic = false;
 if (!hasPdflatex) {
+  try {
+    execSync('tectonic --version', { stdio: 'ignore' });
+    hasTectonic = true;
+  } catch { /* not installed */ }
+}
+
+if (!hasPdflatex && !hasTectonic) {
   console.log('\n⚠  pdflatex not found — .tex written but PDF not compiled.');
   process.exit(0);
 }
 
-console.log('Compiling PDF (pass 1/2)...');
 try {
-  execSync(
-    `${pdflatexCmd} -interaction=nonstopmode -output-directory="${latexDir}" "${texPath}"`,
-    { stdio: 'pipe', cwd: latexDir }
-  );
-  console.log('Compiling PDF (pass 2/2)...');
-  execSync(
-    `${pdflatexCmd} -interaction=nonstopmode -output-directory="${latexDir}" "${texPath}"`,
-    { stdio: 'pipe', cwd: latexDir }
-  );
+  if (hasTectonic) {
+    console.log('Compiling PDF with Tectonic...');
+    execSync(`tectonic --outdir "${latexDir}" "${texPath}"`, { stdio: 'pipe', cwd: latexDir });
+  } else {
+    console.log('Compiling PDF (pass 1/2)...');
+    execSync(
+      `${pdflatexCmd} -interaction=nonstopmode -output-directory="${latexDir}" "${texPath}"`,
+      { stdio: 'pipe', cwd: latexDir }
+    );
+    console.log('Compiling PDF (pass 2/2)...');
+    execSync(
+      `${pdflatexCmd} -interaction=nonstopmode -output-directory="${latexDir}" "${texPath}"`,
+      { stdio: 'pipe', cwd: latexDir }
+    );
+  }
 } catch (err) {
-  const log = err.stdout?.toString() || err.stderr?.toString() || err.message;
+  const log = [err.stdout, err.stderr].join('\n').trim() || err.message;
   console.error('PDF compilation failed. Last pdflatex output:');
   log.split('\n').filter(l => /error|fatal|undefined/i.test(l)).forEach(l => console.error(' ', l));
   console.error('\nFull log: latex/resume.log');
